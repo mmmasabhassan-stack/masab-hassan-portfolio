@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-background: #fafafa;
+  --color-foreground: #0a0a0a;
+  --grid-color: rgba(0, 0, 0, 0.04);
+
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-light: var(--gold-light);
+  --color-royal: var(--violet);
+  --color-royal-deep: var(--violet-deep);
+  --color-violet: var(--violet);
+  --color-violet-deep: var(--violet-deep);
+  --color-void: #050505;
+}
+
+/* Bright mode — dark gold + deep violet for contrast */
+:root {
+  --gold: #9a7b12;
+  --gold-deep: #6e560c;
+  --gold-light: #c9a227;
+  --gold-soft: rgba(154, 123, 18, 0.14);
+  --gold-glow: rgba(154, 123, 18, 0.18);
+  --violet: #5b21b6;
+  --violet-deep: #4c1d95;
+  --violet-soft: rgba(91, 33, 182, 0.12);
+  --royal: var(--violet);
+  --royal-deep: var(--violet-deep);
+  --royal-soft: var(--violet-soft);
+  --void: #050505;
+  --grid-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode — luminous gold + electric violet on void */
+.dark {
+  --color-background: #050505;
+  --color-foreground: #f8fafc;
+  --gold: #f6c343;
+  --gold-deep: #d4a017;
+  --gold-light: #fde68a;
+  --gold-soft: rgba(246, 195, 67, 0.14);
+  --gold-glow: rgba(246, 195, 67, 0.22);
+  --violet: #7c3aed;
+  --violet-deep: #5b21b6;
+  --violet-soft: rgba(124, 58, 237, 0.14);
+  --royal: var(--violet);
+  --royal-deep: var(--violet-deep);
+  --royal-soft: var(--violet-soft);
+  --grid-color: rgba(246, 195, 67, 0.045);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.cursor-custom,
+html.cursor-custom * {
+  cursor: none !important;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold-deep),
+    var(--gold-light),
+    var(--gold),
+    var(--gold-light)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(var(--orbit-radius, 165px)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(var(--orbit-radius, 165px)) rotate(-360deg);
+  }
+}
+
+.orbit-container {
+  animation: orbit var(--orbit-duration, 40s) linear infinite;
+}
+
+.orbit-icon {
+  transform: rotate(calc(-1 * var(--orbit-angle, 0deg)));
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-container,
+  [class*='animate-[aurora'],
+  [class*='animate-[spin'] {
+    animation: none !important;
+  }
+}

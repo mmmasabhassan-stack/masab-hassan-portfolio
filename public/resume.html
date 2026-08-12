@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Masab Hassan — Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      color: #111;
+      background: #fff;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      display: grid;
+      grid-template-columns: 72mm 1fr;
+      overflow: hidden;
+    }
+    .sidebar {
+      background: linear-gradient(165deg, #050505 0%, #1a1208 45%, #0a0a0a 100%);
+      color: #f5f5f4;
+      padding: 28px 22px;
+      position: relative;
+    }
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(245,158,11,0.35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(245,158,11,0.15), transparent 40%);
+      pointer-events: none;
+    }
+    .sidebar > * { position: relative; z-index: 1; }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 0 24px rgba(245,158,11,0.45);
+      display: block;
+      margin: 0 auto 16px;
+    }
+    .name {
+      text-align: center;
+      font-size: 18pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b, #fde68a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .role {
+      text-align: center;
+      font-size: 8.5pt;
+      color: #d6d3d1;
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+    .block { margin-bottom: 20px; }
+    .block h3 {
+      font-size: 8pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f59e0b;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(245,158,11,0.35);
+      padding-bottom: 5px;
+    }
+    .block p, .block a, .block li {
+      font-size: 8.5pt;
+      color: #e7e5e4;
+      text-decoration: none;
+    }
+    .block ul { list-style: none; }
+    .block li { margin-bottom: 5px; }
+    .chip {
+      display: inline-block;
+      border: 1px solid rgba(245,158,11,0.4);
+      background: rgba(245,158,11,0.12);
+      color: #fcd34d;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 7.5pt;
+      margin: 0 4px 6px 0;
+    }
+    .main { padding: 26px 28px 24px; }
+    .main h1 {
+      font-size: 11pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin: 0 0 8px;
+    }
+    .summary {
+      color: #3f3f46;
+      margin-bottom: 16px;
+      font-size: 9.5pt;
+    }
+    .section { margin-top: 14px; }
+    .section-title {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #111;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .job { margin-bottom: 12px; }
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .job-title { font-weight: 700; font-size: 10pt; }
+    .job-meta { color: #71717a; font-size: 8pt; white-space: nowrap; }
+    .job-org { color: #b45309; font-size: 9pt; font-weight: 600; }
+    .job ul { margin-top: 4px; padding-left: 16px; color: #3f3f46; font-size: 8.8pt; }
+    .job li { margin-bottom: 2px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+    }
+    .badge {
+      border: 1px solid #fde68a;
+      background: linear-gradient(135deg, #fffbeb, #fff);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .badge strong { display: block; font-size: 8.5pt; }
+    .badge span { font-size: 7.5pt; color: #71717a; }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 7.5pt;
+      color: #a1a1aa;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <img class="avatar" src="./images/profile-hero.png" alt="Masab Hassan" />
+      <div class="name">Masab Hassan</div>
+      <div class="role">Software Engineer · Full-Stack · IT Leader</div>
+
+      <div class="block">
+        <h3>Contact</h3>
+        <ul>
+          <li>Islamabad, Pakistan</li>
+          <li>+92 346 5689094</li>
+          <li>mmmasabhassan@gmail.com</li>
+          <li><a href="https://www.linkedin.com/in/masab-hassan-07240a351">LinkedIn</a></li>
+          <li><a href="https://github.com/mmmasabhassan-stack">github.com/mmmasabhassan-stack</a></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Core Stack</h3>
+        <span class="chip">Next.js</span>
+        <span class="chip">React</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">Python</span>
+        <span class="chip">Java</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Prisma</span>
+        <span class="chip">Tailwind</span>
+        <span class="chip">Docker</span>
+        <span class="chip">Azure AI</span>
+        <span class="chip">Machine Learning</span>
+      </div>
+
+      <div class="block">
+        <h3>Strengths</h3>
+        <ul>
+          <li>Production web apps & dashboards</li>
+          <li>Billing / auction / CRM systems</li>
+          <li>Airport & logistics IT support</li>
+          <li>Client delivery + remote collaboration</li>
+          <li>AI / ML fundamentals (certified)</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Languages</h3>
+        <ul>
+          <li>English — Professional</li>
+          <li>Urdu — Native</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h1>Professional Profile</h1>
+      <p class="summary">
+        Results-driven Software Engineer who ships production systems for aviation and logistics —
+        including an Online E-Auction platform and Billing Management System for Islamabad International Airport,
+        plus IT leadership for US trucking operations. Open to high-impact client projects and remote/onsite engineering roles.
+      </p>
+
+      <div class="section">
+        <div class="section-title">Flagship Projects</div>
+        <div class="job">
+          <div class="job-title">Online E-Auction System</div>
+          <div class="job-org">Islamabad International Airport</div>
+          <ul>
+            <li>Built role-based auction platform for lost &amp; found lots, bidder approval, live auctions, and reporting.</li>
+            <li>Stack: Next.js, TypeScript, PostgreSQL, Tailwind CSS.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-title">Billing Management System</div>
+          <div class="job-org">IT Section — Islamabad International Airport</div>
+          <ul>
+            <li>Automated ICT billing, invoices, customer records, services tracking, and operational reports.</li>
+            <li>Stack: Next.js, PostgreSQL, Prisma, Tailwind.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-title">Logistics Software &amp; IT Systems</div>
+          <div class="job-org">Mile Makers LLC — US Trucking</div>
+          <ul>
+            <li>CRM, TMS, SaaS optimization, dispatch workflows, and load management tooling for US operations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-title">IT Support Engineer (Software / Application Support)</div>
+            <div class="job-meta">Dec 2025 – Present</div>
+          </div>
+          <div class="job-org">NDS Technologies · Islamabad International Airport</div>
+          <ul>
+            <li>Level 2/3 support for mission-critical airport applications; rapid triage and downtime reduction.</li>
+            <li>Delivered production software solutions used in live airport operations.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-title">Director of Information Technology</div>
+            <div class="job-meta">Apr 2026 – Present</div>
+          </div>
+          <div class="job-org">Mile Maker's LLC (Remote — US Trucking)</div>
+          <ul>
+            <li>Owned IT strategy, SaaS platforms, CRM/TMS, LTL workflows, security, and process automation.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-title">AI Development Training (On-site)</div>
+            <div class="job-meta">Sep 2025 – Dec 2025</div>
+          </div>
+          <div class="job-org">NAVTTC · Corvit Networks Pvt. Ltd. Rawalpindi</div>
+          <ul>
+            <li>3-month intensive on-site program (Mon–Fri, 5PM–9PM) — Prime Minister’s Youth Skills Development.</li>
+            <li>Artificial Intelligence: Machine Learning, Deep Learning, Communication — Grade A.</li>
+            <li>Hands-on Python and applied Machine Learning foundations.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-title">Intern — PK Data Analytics</div>
+            <div class="job-meta">May 2025 – Jul 2025</div>
+          </div>
+          <div class="job-org">Systems Limited</div>
+          <ul>
+            <li>Worked with Data Analytics using modern software methodologies and development tools.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-title">Internship Trainee</div>
+            <div class="job-meta">Feb 2025 – May 2025</div>
+          </div>
+          <div class="job-org">Pakistan Airports Authority</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-title">BS — Computer Software Engineering</div>
+            <div class="job-meta">Awarded Jul 2025</div>
+          </div>
+          <div class="job-org">Capital University of Science &amp; Technology (CUST), Islamabad · 2020–2024</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Certifications</div>
+        <div class="grid-2">
+          <div class="badge">
+            <strong>NAVTTC — Artificial Intelligence</strong>
+            <span>Corvit Rawalpindi · Grade A · Sep–Dec 2025 · Python / ML / DL</span>
+          </div>
+          <div class="badge">
+            <strong>Microsoft Certified: Azure AI Fundamentals</strong>
+            <span>Credential ID 61A17056C1D2A798 · Dec 2025</span>
+          </div>
+          <div class="badge">
+            <strong>Machine Learning Specialization</strong>
+            <span>DeepLearning.AI · Stanford Online · Coursera</span>
+          </div>
+          <div class="badge">
+            <strong>Fundamentals of ML &amp; AI</strong>
+            <span>AWS Training &amp; Certification · Nov 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-note">Portfolio available on request · Open to client projects &amp; remote/onsite roles</p>
+    </main>
+  </div>
+</body>
+</html>
