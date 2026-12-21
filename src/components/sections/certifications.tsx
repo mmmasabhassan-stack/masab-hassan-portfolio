@@ -27,7 +27,7 @@ export function Certifications() {
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-zinc-600 dark:text-zinc-400">
-            NAVTTC Corvit · Microsoft · Stanford / DeepLearning.AI · AWS · Systems Limited — tap to zoom.
+            EC-Council CHFI · Microsoft DevOps & Azure Admin · NAVTTC Corvit · Stanford / DeepLearning.AI · AWS — tap to zoom.
           </p>
         </motion.div>
 

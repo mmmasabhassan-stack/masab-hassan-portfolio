@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { usePathname } from 'next/navigation'
 import { type ReactNode } from 'react'
 import { SmoothScroll } from '@/components/providers/smooth-scroll'
 import { BackgroundEffects } from '@/components/effects/background-effects'
@@ -10,13 +11,19 @@ const Cursor = dynamic(() => import('@/components/cursor/Cursor').then((m) => m.
   ssr: false,
 })
 
-/** Client-only chrome: Lenis, cursor, loading, backgrounds. */
+/**
+ * Client-only chrome. Lenis smooth scroll runs everywhere; the loading screen,
+ * custom cursor and animated backgrounds belong to the classic design at /classic.
+ */
 export function AppChrome({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
+  const classic = pathname?.startsWith('/classic') ?? false
+
   return (
     <SmoothScroll>
-      <LoadingScreen />
-      <BackgroundEffects />
-      <Cursor />
+      {classic && <LoadingScreen />}
+      {classic && <BackgroundEffects />}
+      {classic && <Cursor />}
       {children}
     </SmoothScroll>
   )

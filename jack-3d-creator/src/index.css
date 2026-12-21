@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Global reset & base                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    background: #0c0c0c;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Kanit', sans-serif;
+    color: #d7e2ea;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  ::selection {
+    background: #b600a8;
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Gradient heading text                                              */
+/* ------------------------------------------------------------------ */
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Brand accent (from the Contact pill) used for hover states */
+.accent-gradient-text {
+  background: linear-gradient(123deg, #b600a8 0%, #7621b0 55%, #be4c00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Contact pill                                                       */
+/* ------------------------------------------------------------------ */
+.contact-button {
+  background: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
+  box-shadow:
+    0px 4px 4px rgba(181, 1, 167, 0.25),
+    4px 4px 12px #7721b1 inset;
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact-button:focus-visible {
+  box-shadow:
+    0 0 0 3px #0c0c0c,
+    0 0 0 5px #d7e2ea,
+    0px 4px 4px rgba(181, 1, 167, 0.25),
+    4px 4px 12px #7721b1 inset;
+}
+
+/* Light sweep on hover */
+.contact-button__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .contact-button:hover .contact-button__shine {
+    transform: translateX(130%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Marquee edge fade                                                  */
+/* ------------------------------------------------------------------ */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Project card image heights                                         */
+/*  Spec values, capped by viewport height on md+ so a stuck card      */
+/*  always fits on laptop screens.                                     */
+/* ------------------------------------------------------------------ */
+.project-img-top {
+  height: clamp(130px, 16vw, 230px);
+}
+
+.project-img-bottom {
+  height: clamp(160px, 22vw, 340px);
+}
+
+@media (min-width: 768px) {
+  .project-img-top {
+    height: min(clamp(130px, 16vw, 230px), max(120px, calc((100vh - 460px) * 0.4)));
+  }
+
+  .project-img-bottom {
+    height: min(clamp(160px, 22vw, 340px), max(150px, calc((100vh - 460px) * 0.6)));
+  }
+}

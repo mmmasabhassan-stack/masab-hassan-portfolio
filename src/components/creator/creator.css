@@ -1,0 +1,163 @@
+/* Styles for the "3D creator" homepage. Everything is scoped to .creator-root
+   so the classic design at /classic is untouched. */
+
+html:has(.creator-root),
+html:has(.creator-root) body {
+  background-color: #0c0c0c;
+  color-scheme: dark;
+}
+
+.creator-root {
+  background-color: #0c0c0c;
+  color: #d7e2ea;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.creator-root ::selection {
+  background: #b600a8;
+  color: #ffffff;
+}
+
+.creator-root img {
+  -webkit-user-drag: none;
+}
+
+/* Gradient heading text */
+.creator-root .hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Brand accent (from the Contact pill), used for hover states */
+.creator-root .accent-gradient-text {
+  background: linear-gradient(123deg, #b600a8 0%, #7621b0 55%, #be4c00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Same brand gradient as a card fill (the "biggest win" card) */
+.creator-root .accent-gradient-bg {
+  background: linear-gradient(123deg, #18011f 0%, #b600a8 40%, #7621b0 75%, #be4c00 100%);
+}
+
+/* Contact pill */
+.creator-root .contact-button {
+  background: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
+  box-shadow:
+    0px 4px 4px rgba(181, 1, 167, 0.25),
+    4px 4px 12px #7721b1 inset;
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creator-root .contact-button:focus-visible {
+  box-shadow:
+    0 0 0 3px #0c0c0c,
+    0 0 0 5px #d7e2ea,
+    0px 4px 4px rgba(181, 1, 167, 0.25),
+    4px 4px 12px #7721b1 inset;
+}
+
+.creator-root .contact-button__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .creator-root .contact-button:hover .contact-button__shine {
+    transform: translateX(130%);
+  }
+}
+
+/* Your photo melts into the dark background like a cut-out */
+.creator-root .portrait-blend {
+  -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 44%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 60% at 50% 44%, #000 62%, transparent 100%);
+}
+
+/* Marquee edge fade */
+.creator-root .marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+/* Project card panels: spec heights, capped by screen height on md+ so the
+   last of the four stacked cards still fits on laptop screens. */
+.creator-root .project-img-top {
+  height: clamp(130px, 16vw, 230px);
+}
+
+.creator-root .project-img-bottom {
+  height: clamp(160px, 22vw, 340px);
+}
+
+@media (min-width: 768px) {
+  .creator-root .project-img-top {
+    height: min(clamp(130px, 16vw, 230px), max(120px, calc((100vh - 500px) * 0.4)));
+  }
+
+  .creator-root .project-img-bottom {
+    height: min(clamp(160px, 22vw, 340px), max(150px, calc((100vh - 500px) * 0.6)));
+  }
+}
+
+/* Email link underline that draws in on hover */
+.creator-root .draw-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .creator-root .draw-underline:hover {
+    background-size: 100% 2px;
+  }
+}
+
+.creator-root .draw-underline:focus-visible {
+  background-size: 100% 2px;
+  outline: none;
+}
+
+/* Certificate viewer: the image box keeps the file's shape and fits the screen
+   (100vh first for older browsers, then 100dvh so phone toolbars are counted). */
+.creator-root .doc-viewer-box {
+  aspect-ratio: var(--doc-ratio);
+  width: min(92vw, var(--doc-max), calc((100vh - 230px) * var(--doc-ratio)));
+  width: min(92vw, var(--doc-max), calc((100dvh - 230px) * var(--doc-ratio)));
+}
+
+@media (min-width: 640px) {
+  .creator-root .doc-viewer-box {
+    width: min(calc(100vw - 192px), var(--doc-max), calc((100vh - 250px) * var(--doc-ratio)));
+    width: min(calc(100vw - 192px), var(--doc-max), calc((100dvh - 250px) * var(--doc-ratio)));
+  }
+}
+
+/* Smoke clouds drift and swirl a little while they hang in the air */
+@keyframes creator-smoke-drift {
+  0% {
+    transform: translate(-3%, 2%) rotate(0deg) scale(1);
+  }
+  100% {
+    transform: translate(3%, -2%) rotate(25deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-root [style*='creator-smoke-drift'] {
+    animation: none !important;
+  }
+}

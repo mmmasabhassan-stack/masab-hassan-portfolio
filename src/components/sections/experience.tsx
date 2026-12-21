@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { Brain, Building2, Code2, Crown, Plane, Truck } from 'lucide-react'
+import { Brain, Building2, Code2, Crown, Factory, Plane, Truck } from 'lucide-react'
 import { timeline } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
@@ -15,6 +15,7 @@ const iconMap = {
   truck: Truck,
   ai: Brain,
   leadership: Crown,
+  factory: Factory,
 } as const
 
 export function ExperienceTimeline() {
@@ -53,7 +54,7 @@ export function ExperienceTimeline() {
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-zinc-600 dark:text-zinc-400">
-            From airport systems to logistics leadership — a journey of building and supporting technology.
+            From airport systems and logistics leadership to factory digital transformation — building and supporting technology.
           </p>
         </motion.div>
 

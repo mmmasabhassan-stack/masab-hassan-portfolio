@@ -7,6 +7,7 @@ export const profile = {
   whatsapp: 'https://wa.me/923465689094',
   location: 'Islamabad, Pakistan',
   linkedIn: 'https://www.linkedin.com/in/masab-hassan-07240a351',
+  linkedInServices: 'https://www.linkedin.com/services/page/595a353380154621b3/',
   github: 'https://github.com/mmmasabhassan-stack',
   cvPath: '/Profile.pdf',
   availabilityProjects: 'Accepting new client projects',
@@ -15,12 +16,14 @@ export const profile = {
 
 I work in two modes: as a product builder for clients who need custom web apps, dashboards, and automation — and as an engineer seeking high-paying remote or onsite roles where I can ship at scale.
 
-Educated at Capital University of Science & Technology (BS Software Engineering, awarded 2025). Completed intensive on-site AI training at Corvit Networks Rawalpindi under NAVTTC (Prime Minister’s Youth Skills Development Program) — Python, Machine Learning, and Deep Learning — Grade A. Also certified by Microsoft (Azure AI), Stanford Online / DeepLearning.AI, and AWS.`,
+Educated at Capital University of Science & Technology (BS Software Engineering, 2020–2024, degree conferred July 18, 2025). Completed intensive on-site AI training at Corvit Networks Rawalpindi under NAVTTC (Prime Minister’s Youth Skills Development Program) — Python, Machine Learning, and Deep Learning — Grade A. Also certified by EC-Council (CHFI), Microsoft (Azure Administrator Associate, DevOps Engineer Expert, Azure AI), Stanford Online / DeepLearning.AI, and AWS.`,
   achievements: [
-    'Shipped production systems for Islamabad International Airport',
+    'Senior Application Developer at Islamabad International Airport — automated the IT Section’s entire billing system',
+    'Worked on a marketplace app with 10K+ downloads and e-commerce platforms',
     'Led IT & software for US logistics operations (Mile Makers LLC)',
-    'NAVTTC AI Certificate — Corvit Rawalpindi (Grade A, 3-month on-site)',
-    'Python · Machine Learning · Deep Learning (hands-on training)',
+    'Driving digital transformation at Techno Plastic (factory software, web & socials)',
+    'NAVTTC AI Certificate — Corvit Rawalpindi (Grade A, on-site Sep–Dec 2025)',
+    'EC-Council CHFI · Azure Administrator · DevOps Engineer Expert',
     'Microsoft Azure AI · Stanford ML · AWS AI certified',
     'BS Software Engineering — CUST Islamabad',
   ],
@@ -37,7 +40,7 @@ export const stats = [
   { label: 'Years Experience', value: 4, suffix: '+' },
   { label: 'Projects Delivered', value: 12, suffix: '+' },
   { label: 'Technologies', value: 20, suffix: '+' },
-  { label: 'Certifications', value: 6, suffix: '+' },
+  { label: 'Certifications', value: 9, suffix: '+' },
 ] as const
 
 export const orbitTech = [
@@ -50,6 +53,30 @@ export const orbitTech = [
   'Tailwind CSS',
   'Git',
   'Docker',
+] as const
+
+/** Headline skills from LinkedIn and this portfolio, shown as tags on the homepage. */
+export const topSkills = [
+  'Next.js',
+  'React',
+  'Node.js',
+  'TypeScript',
+  'JavaScript',
+  'Java',
+  'Python',
+  'PHP',
+  'C#',
+  'Flutter',
+  'PostgreSQL',
+  'Microsoft Azure',
+  'DevOps',
+  'Docker',
+  'Linux',
+  'Machine Learning',
+  'Deep Learning',
+  'Power BI',
+  'Digital Forensics',
+  'CRM & TMS',
 ] as const
 
 export type SkillLevel = 'Advanced' | 'Intermediate' | 'Proficient'
@@ -97,6 +124,13 @@ export const services = [
       'Role-based portals, admin dashboards, and business platforms built with Next.js, TypeScript, and PostgreSQL.',
     icon: 'app' as const,
     deliverables: ['Auth & roles', 'Admin panels', 'Responsive UI', 'Deployment'],
+  },
+  {
+    title: 'Mobile Apps — Android & iOS',
+    description:
+      'Android and iOS apps for your customers and teams, connected to your web platform and APIs. I have worked on a marketplace app with 10K+ downloads.',
+    icon: 'app' as const,
+    deliverables: ['Android', 'iOS', 'API integration', 'Store release'],
   },
   {
     title: 'Billing & Invoicing Systems',
@@ -165,6 +199,21 @@ export const processSteps = [
 
 export const projects = [
   {
+    title: 'Techno Plastic — Factory Automation & Digital Presence',
+    client: 'Techno Plastic',
+    problem:
+      'The business needed stronger online presence and factory software to improve production visibility and day-to-day operations.',
+    solution:
+      'Leading digital transformation across business enhancement, a public website for online presence, social channels for brand projection, and factory software to increase production and keep operations running smoothly.',
+    description:
+      'Working with Techno Plastic on factory automation and digital presence — website, socials, and operations software that support production and smoother workflows.',
+    technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Automation'],
+    image: '/images/projects/techno-plastic.png',
+    stats: { channels: '3+', systems: '1+', focus: 'Ops' },
+    github: '#',
+    demo: '#',
+  },
+  {
     title: 'Online E-Auction System',
     client: 'Islamabad International Airport',
     problem: 'Lost & found auctions needed a digital, secure workflow instead of manual processes.',
@@ -208,21 +257,55 @@ export const projects = [
   },
 ] as const
 
+/** Current role, shown near the top of the homepage. */
+export const currentRole = {
+  title: 'Senior Application Developer',
+  org: 'Islamabad International Airport',
+  since: 'Dec 2025',
+  highlights: [
+    {
+      title: 'Billing system, fully automated',
+      description:
+        'Automated the IT Section’s entire billing system: invoices, customer records, service tracking and reports, with role-based access.',
+      biggest: true,
+    },
+    {
+      title: 'Auction event, digitised',
+      description:
+        'Took the airport’s lost-and-found auction event online: admins create auctions and lots, approve bidders and run live bidding.',
+      biggest: false,
+    },
+    {
+      title: 'Internal apps, better UI',
+      description: 'Improved the UI of several internal applications used across the airport.',
+      biggest: false,
+    },
+  ],
+} as const
+
 export const timeline = [
   {
-    title: 'IT Support Engineer',
-    org: 'NDS Technologies · Islamabad International Airport',
+    title: 'Senior Application Developer',
+    org: 'NDS Technologies · On-site at Islamabad International Airport',
     period: 'Dec 2025 – Present',
     description:
-      'Level 2 and 3 support for mission-critical airport applications — fast triage, root-cause resolution, and minimal downtime.',
+      'Builds and improves the airport’s own software: digitised the lost-and-found auction event, improved the UI of several internal applications, and automated the IT Section’s entire billing system.',
     icon: 'airport' as const,
   },
   {
+    title: 'Digital Transformation Lead',
+    org: 'Techno Plastic',
+    period: 'Oct 2026 – Present',
+    description:
+      'Driving business enhancement with a public website for online presence, social channels for brand projection, and factory software to increase production and ensure smooth operations.',
+    icon: 'factory' as const,
+  },
+  {
     title: 'Director of Information Technology',
-    org: "Mile Maker's LLC",
+    org: "Mile Maker's LLC · Remote support to the US trucking industry · Hybrid",
     period: 'Apr 2026 – Present',
     description:
-      'Led IT strategy, SaaS optimization, CRM/TMS integrations, and LTL logistics automation for US trucking operations.',
+      'Leads IT strategy and infrastructure across departments: SaaS platforms, CRM for sales and client communication, and TMS for dispatch and load tracking. Integrates systems for LTL shipment planning and cost control, and automates workflows to cut manual work while keeping data secure.',
     icon: 'truck' as const,
   },
   {
@@ -230,34 +313,79 @@ export const timeline = [
     org: 'NAVTTC · Corvit Networks Pvt. Ltd. Rawalpindi',
     period: 'Sep 2025 – Dec 2025',
     description:
-      '3-month intensive on-site training (Mon–Fri, 5PM–9PM) under Prime Minister’s Youth Skills Development Program. Artificial Intelligence covering Machine Learning, Deep Learning & Communication — Grade A. Built strong foundations in Python and applied ML.',
+      'Intensive on-site training (Mon–Fri, 5PM–9PM) under the Prime Minister’s Youth Skills Development Program. Artificial Intelligence covering Machine Learning, Deep Learning & Communication — Grade A, certificate awarded Jan 21, 2026. Built strong foundations in Python and applied ML.',
     icon: 'ai' as const,
+    proof: { image: '/certificates/navttc-ai-corvit.png', label: 'Certificate' },
   },
   {
-    title: 'Intern — PK Data Analytics',
+    title: 'Project Intern — PK Data Analytics',
     org: 'Systems Limited',
     period: 'May 2025 – Jul 2025',
     description:
       'Worked with the PK Data Analytics team using modern methodologies, software development tools, and company processes. Also hosted Systems Limited Qawali Night 2025 — a standout culture & leadership moment.',
     icon: 'software' as const,
+    proof: { image: '/certificates/systems-limited-letter.png', label: 'Internship letter' },
   },
   {
     title: 'Internship Trainee',
     org: 'Pakistan Airports Authority',
-    period: 'Feb 2025 – May 2025',
-    description: 'Hands-on exposure to airport operations and technology workflows.',
+    period: 'Mar 2025 – Apr 2025',
+    description:
+      'Eight-week internship (Mar 3 – Apr 25, 2025) in the IT Section of Islamabad International Airport, with hands-on experience supporting the critical systems and applications behind airport operations.',
     icon: 'airport' as const,
+    proof: { image: '/certificates/paa-internship-iiap.jpg', label: 'Internship certificate' },
   },
   {
-    title: 'Sales Specialist',
-    org: 'Call Drive BPO',
+    title: 'Sales Specialist · Floor Manager',
+    org: 'Call Drives Tech',
     period: 'Oct 2020 – Jan 2025',
-    description: 'Built sales expertise and team leadership while pursuing software engineering degree.',
+    description:
+      'Started in sales, then ran the floor as Floor Manager from Jan 1, 2021 to Jan 23, 2025: led the team, maintained financial records and helped grow the business, all while completing a software engineering degree.',
     icon: 'leadership' as const,
+    proof: { image: '/certificates/call-drives-tech-letter.jpg', label: 'Experience letter' },
   },
 ] as const
 
+/** Degree details, as printed on the CUST degree. */
+export const education = {
+  degree: 'BS Software Engineering',
+  school: 'Capital University of Science & Technology (CUST), Islamabad',
+  period: '2020 – 2024',
+  conferred: 'July 18, 2025',
+  proof: { image: '/certificates/bsse-degree-cust.jpg', label: 'Degree' },
+} as const
+
 export const certifications = [
+  {
+    title: 'Computer Hacking Forensic Investigator (CHFI)',
+    issuer: 'EC-Council',
+    badge: 'CHFI',
+    color: 'from-violet-600 to-amber-400',
+    image: '/certificates/chfi-ec-council.png',
+    file: '/certificates/chfi-ec-council.pdf',
+    verifyUrl: null as string | null,
+    meta: 'Cert #ECC7381045962 · Issued Oct 31, 2026 · Renewable Nov 1, 2027',
+  },
+  {
+    title: 'Microsoft Certified: DevOps Engineer Expert',
+    issuer: 'Microsoft',
+    badge: 'DevOps',
+    color: 'from-indigo-500 to-blue-400',
+    image: '/certificates/devops-engineer-expert.png',
+    file: '/certificates/devops-engineer-expert.pdf',
+    verifyUrl: 'https://learn.microsoft.com/api/credentials/share/en-us/MuhammadMasabHassanRajput-0536/CA73CD6653D88AB4?sharingId=1AE79EFD89176D0' as string | null,
+    meta: 'Credential ID CA73CD6653D88AB4 · Earned Oct 21, 2026 · Expires Oct 22, 2027',
+  },
+  {
+    title: 'Microsoft Certified: Azure Administrator Associate',
+    issuer: 'Microsoft',
+    badge: 'Azure',
+    color: 'from-sky-500 to-blue-400',
+    image: '/certificates/azure-administrator-associate.png',
+    file: '/certificates/azure-administrator-associate.pdf',
+    verifyUrl: 'https://learn.microsoft.com/api/credentials/share/en-us/MuhammadMasabHassanRajput-0536/9F91C51E4799C26E?sharingId=1AE79EFD89176D0' as string | null,
+    meta: 'Credential ID 9F91C51E4799C26E · Earned Oct 21, 2026 · Expires Oct 22, 2027',
+  },
   {
     title: 'Artificial Intelligence (ML · DL · Communication)',
     issuer: 'NAVTTC · Corvit Networks Rawalpindi',
@@ -266,7 +394,7 @@ export const certifications = [
     image: '/certificates/navttc-ai-corvit.png',
     file: '/certificates/navttc-ai-corvit.pdf',
     verifyUrl: null as string | null,
-    meta: 'Grade A · Sep 1 – Dec 30, 2025 · On-site 5PM–9PM · Reg I-25-1083741 · Python & ML',
+    meta: 'Grade A · Sep 1 – Dec 30, 2025 · Awarded Jan 21, 2026 · Reg I-25-1083741',
   },
   {
     title: 'Microsoft Certified: Azure AI Fundamentals',
@@ -275,8 +403,8 @@ export const certifications = [
     color: 'from-blue-500 to-cyan-400',
     image: '/certificates/azure-ai-fundamentals.png',
     file: null as string | null,
-    verifyUrl: null as string | null,
-    meta: 'Credential ID 61A17056C1D2A798 · Earned Dec 30, 2025',
+    verifyUrl: 'https://learn.microsoft.com/api/credentials/share/en-gb/MuhammadMasabHassanRajput-0536/61A17056C1D2A79B?sharingId=1AE79EFD89176D0' as string | null,
+    meta: 'Credential ID 61A17056C1D2A79B · Earned Dec 30, 2025',
   },
   {
     title: 'Machine Learning Specialization',
@@ -285,8 +413,8 @@ export const certifications = [
     color: 'from-red-500 to-rose-400',
     image: '/certificates/coursera-ml-stanford.png',
     file: null as string | null,
-    verifyUrl: 'https://coursera.org/verify/specialization/AG21QNTHLDVUX',
-    meta: '3 courses · Verified Jul 21, 2025 · ID AG21QNTHLDVUX',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/specialization/GZ1QNTHLDVUX',
+    meta: '3 courses · Verified Jul 21, 2025 · ID GZ1QNTHLDVUX',
   },
   {
     title: 'Fundamentals of Machine Learning and AI',
@@ -295,8 +423,8 @@ export const certifications = [
     color: 'from-royal to-gold',
     image: '/certificates/aws-ml-ai.png',
     file: null as string | null,
-    verifyUrl: null as string | null,
-    meta: 'Completed Nov 24, 2025',
+    verifyUrl: 'https://skillbuilder.aws/learn/16ASDUHF86/fundamentals-of-machine-learning-and-artificial-intelligence/M7JZCTA94N' as string | null,
+    meta: 'Completed Nov 24, 2025 · Valid until Nov 2035',
   },
   {
     title: 'Internship Completion — PK Data Analytics',
@@ -329,7 +457,7 @@ export const faq = [
   },
   {
     q: 'Are your credentials verified?',
-    a: 'Yes — CUST degree, NAVTTC AI certificate from Corvit Rawalpindi (Grade A, 3-month on-site Python/ML/DL), Microsoft Azure AI, Coursera/Stanford ML (online verify), AWS ML & AI, and Systems Limited internship letter.',
+    a: 'Yes — CUST degree, EC-Council CHFI, Microsoft Azure Administrator Associate & DevOps Engineer Expert, NAVTTC AI certificate from Corvit Rawalpindi (Grade A, on-site Python/ML/DL, Sep–Dec 2025), Microsoft Azure AI, Coursera/Stanford ML (online verify), AWS ML & AI, plus internship and experience letters from Systems Limited, Pakistan Airports Authority and Call Drives Tech.',
   },
 ] as const
 
@@ -356,22 +484,22 @@ export const personalLife = {
   ],
   highlights: [
     {
-      title: 'Campus & Corporate Events',
+      title: 'Event Host · School to Corporate',
       description:
-        'Part of management committees for Car Shows, Dog Shows, Qawali Nights, and university trips — and still active in corporate events. I love building culture, not just shipping tickets.',
+        'I host events: school, college and university stages, and now corporate events too. I hosted Systems Limited’s Qawali Night 2025, and I have been on management committees for car shows, dog shows and university trips.',
       icon: 'events' as const,
     },
     {
-      title: 'Travel · Bike · Islamabad Ready',
+      title: 'Bikes · Honda CB150F (2026)',
       description:
-        'I love to travel. I ride a Honda CB 150F and can reach anywhere in Islamabad for jobs, meetings, and client visits. New places and new people always excite me — networking is my thing.',
+        'Bikes are my passion. I ride a 2026 Honda CB150F and can reach anywhere in Islamabad for jobs, meetings and client visits. New places and new people always excite me — networking is my thing.',
       icon: 'travel' as const,
       image: '/images/life/bike.png',
     },
     {
-      title: 'Animals · Garden · Home',
+      title: 'Cane Corso Breeder',
       description:
-        'I love dog shows and spend time with my pair of Cane Corsos. I also keep hens and maintain a beautiful garden at home — hands-on hobbies that keep me grounded and responsible.',
+        'Royal-breed dogs have long been my passion. I breed Cane Corsos and imported them into Pakistan myself. I also keep hens and maintain a garden at home — hands-on hobbies that keep me grounded and responsible.',
       icon: 'pets' as const,
       image: '/images/life/cane-corso.png',
     },
@@ -380,11 +508,12 @@ export const personalLife = {
 
 export const navLinks = [
   { href: '#home', label: 'Home' },
-  { href: '#services', label: 'Services' },
+  { href: '#about', label: 'About' },
+  { href: '#education', label: 'Education' },
+  { href: '#certifications', label: 'Certs' },
+  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
-  { href: '#education', label: 'Degree' },
-  { href: '#life', label: 'Life' },
-  { href: '#careers', label: 'Careers' },
+  { href: '#services', label: 'Services' },
   { href: '#contact', label: 'Contact' },
 ] as const
 

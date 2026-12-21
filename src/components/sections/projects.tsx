@@ -23,7 +23,7 @@ export function Projects() {
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-zinc-600 dark:text-zinc-400">
-            Production systems built for aviation, billing automation, and logistics operations.
+            Production systems for aviation, billing, logistics, and factory automation & digital presence.
           </p>
         </motion.div>
 

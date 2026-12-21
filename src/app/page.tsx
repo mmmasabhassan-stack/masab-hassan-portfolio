@@ -1,56 +1,56 @@
-import { Navbar } from '@/components/layout/navbar'
-import { Footer } from '@/components/layout/footer'
-import { Hero } from '@/components/sections/hero'
-import { Stats } from '@/components/sections/stats'
-import { About } from '@/components/sections/about'
-import { Services } from '@/components/sections/services'
-import { Process } from '@/components/sections/process'
-import { Skills } from '@/components/sections/skills'
-import { Projects } from '@/components/sections/projects'
-import { DegreeShowcase } from '@/components/sections/degree-showcase'
-import { ExperienceTimeline } from '@/components/sections/experience'
-import { Certifications } from '@/components/sections/certifications'
-import { PersonalLife } from '@/components/sections/personal-life'
-import { Careers } from '@/components/sections/careers'
-import { FAQ } from '@/components/sections/faq'
-import { Contact } from '@/components/sections/contact'
-import { AuroraDivider } from '@/components/transitions/AuroraDivider'
-import { ParticleDivider } from '@/components/transitions/ParticleDivider'
-import { BeamDivider } from '@/components/transitions/BeamDivider'
-import { WaveDivider } from '@/components/transitions/WaveDivider'
-import { GridDivider } from '@/components/transitions/GridDivider'
-import { GradientDivider } from '@/components/transitions/GradientDivider'
-import { CircuitDivider } from '@/components/transitions/CircuitDivider'
+import { Kanit } from 'next/font/google'
+import { CreatorHome } from '@/components/creator/CreatorHome'
+import { certifications, education, profile, topSkills } from '@/lib/data'
+import '@/components/creator/creator.css'
 
+const kanit = Kanit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+})
+
+/** Tells search engines this site and your LinkedIn/GitHub profiles belong to the same person. */
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: 'Software Engineer',
+  description: profile.tagline,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Capital University of Science & Technology' },
+  worksFor: [
+    { '@type': 'Organization', name: "Mile Maker's LLC" },
+    { '@type': 'Organization', name: 'NDS Technologies' },
+  ],
+  knowsAbout: [...topSkills],
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: education.degree,
+      credentialCategory: 'degree',
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Capital University of Science & Technology' },
+    },
+    ...certifications.map((cert) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: cert.title,
+      credentialCategory: 'certificate',
+      recognizedBy: { '@type': 'Organization', name: cert.issuer },
+      ...(cert.verifyUrl ? { url: cert.verifyUrl } : {}),
+    })),
+  ],
+  sameAs: [profile.linkedIn, profile.github],
+}
+
+/** New homepage. The previous design lives on at /classic. */
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-        <AuroraDivider />
-        <About />
-        <ParticleDivider />
-        <Services />
-        <Process />
-        <BeamDivider />
-        <Skills />
-        <ParticleDivider />
-        <Projects />
-        <CircuitDivider />
-        <DegreeShowcase />
-        <ExperienceTimeline />
-        <GradientDivider />
-        <Certifications />
-        <PersonalLife />
-        <GridDivider />
-        <Careers />
-        <FAQ />
-        <AuroraDivider />
-        <Contact />
-      </main>
-      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <CreatorHome fontClassName={kanit.className} />
     </>
   )
 }
